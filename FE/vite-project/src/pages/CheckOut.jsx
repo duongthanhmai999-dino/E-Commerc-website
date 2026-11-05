@@ -4,17 +4,18 @@ import TopHeader from '../components/TopHeader';
 import MainHeader from '../components/MainHeader';
 import Footer from '../components/Footer';
 import PaymentIcons from '../components/PaymentIcons';
-import monitorImg from '../Public/image/saleproduct3.png';
-import gamepadImg from '../Public/image/saleproduct1.png';
+import { useLocation } from 'react-router-dom';
+import { formatCurrency } from '../utils/format';
 
-const orderItems = [
-    { id: 1, image: monitorImg, name: 'LCD Monitor', price: '$650' },
-    { id: 2, image: gamepadImg, name: 'H1 Gamepad', price: '$1100' },
-];
+
+
+
 
 const CheckOut = () => {
+    const location = useLocation();
+    const productsSelected = location.state?.myBox || [];
     const [paymentMethod, setPaymentMethod] = useState('cod');
-
+    
     return (
         <>
             <TopHeader />
@@ -22,15 +23,15 @@ const CheckOut = () => {
 
             <div className="checkout-container">
                 <div className="checkout-breadcrumb">
-                    <span className="bc-item muted">Account</span>
+                    <span className="bc-cartData muted">Account</span>
                     <span className="bc-slash">/</span>
-                    <span className="bc-item muted">My Account</span>
+                    <span className="bc-cartData muted">My Account</span>
                     <span className="bc-slash">/</span>
-                    <span className="bc-item muted">Product</span>
+                    <span className="bc-cartData muted">Product</span>
                     <span className="bc-slash">/</span>
-                    <span className="bc-item muted">View Cart</span>
+                    <span className="bc-cartData muted">View Cart</span>
                     <span className="bc-slash">/</span>
-                    <span className="bc-item active">CheckOut</span>
+                    <span className="bc-cartData active">CheckOut</span>
                 </div>
 
                 <div className="checkout-layout">
@@ -84,13 +85,13 @@ const CheckOut = () => {
 
                     {/* KHỐI PHẢI: TÓM TẮT ĐƠN HÀNG + THANH TOÁN */}
                     <div className="checkout-summary-box">
-                        {orderItems.map((item) => (
-                            <div className="checkout-order-row" key={item.id}>
+                        {productsSelected.map((cartData) => (
+                            <div className="checkout-order-row" key={cartData.id}>
                                 <div className="checkout-order-product">
-                                    <img src={item.image} alt={item.name} className="checkout-order-img" />
-                                    <span>{item.name}</span>
+                                    <img src={cartData.imgUrl} alt={cartData.name} className="checkout-order-img" />
+                                    <span>{cartData.name}</span>
                                 </div>
-                                <span className="checkout-order-price">{item.price}</span>
+                                <span className="checkout-order-price">{formatCurrency(cartData.price)}</span>
                             </div>
                         ))}
 

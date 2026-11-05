@@ -153,7 +153,7 @@ const Cart = () => {
             <span>Total:</span>
             <span>{formatCurrency(total, 'VND')}</span>
           </div>
-         <Link to="/checkout">
+         <Link to="/checkout" state={{ myBox: cartProducts }}>
           <button className="checkout-btn">Procees to checkout</button>
           </Link>
         </div>
