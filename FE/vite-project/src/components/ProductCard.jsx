@@ -3,21 +3,8 @@ import "./ProductCard.css";
 import dataset from "../data/ecommerce_dataset.json";
 import { formatCurrency } from "../utils/format";
 import axios from 'axios';
+import { HandleAddproduct } from "../services/cart";
 const fallbackProduct = dataset.products[0];
-const HandleAddproduct = (id) => {
-  axios.post('http://localhost:3000/api/cart', {
-    productId: id, 
-    quantity: 1
-  })
-  .then((res) => {
-    if (res.data.success) {
-      alert(`🎉 ĂN MỪNG: ${res.data.message}`);
-    }
-  }) .catch((error) => {
-    alert(`❌ THẤT BẠI: Không kết nối được với server Backend rồi bạn ơi!`);
-    console.log("Chi tiết lỗi rác của máy tính:", error.message);
-  });
-}
 /**a
  * ProductCard
  *
@@ -55,6 +42,13 @@ export default function ProductCard({
     const next = !wishlisted;
     setWishlisted(next);
     onToggleWishlist?.(next);
+
+    axios.post('http://localhost:3000/api/wishlist', {
+      productId: id,
+    })
+    .catch((error) => {
+      console.log("Chi tiết lỗi rác của máy tính:", error.message);
+    });
   };
 
   return (

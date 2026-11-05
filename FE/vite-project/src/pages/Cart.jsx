@@ -6,6 +6,8 @@ import { useEffect, useState } from 'react';
 import axios from 'axios';
 import dataset from '../data/ecommerce_dataset.json';
 import { formatCurrency } from '../utils/format';
+import { Link} from 'react-router-dom';
+
 
 const Cart = () => {
     const [cartData, setCartData] = useState([]);
@@ -34,13 +36,12 @@ const Cart = () => {
 
     const handleQuantityChange = (productId, currentQuantity, delta) => {
         const nextQuantity = currentQuantity + delta;
-        if (nextQuantity < 1) return;
+        if (nextQuantity < 1) return handleRemove(productId);
         axios.patch(`http://localhost:3000/api/cart/${productId}`, { quantity: nextQuantity })
             .then(() => loadCart())
             .catch((error) => console.log('Cập nhật số lượng thất bại:', error.message));
     };
 
-    // Đối chiếu productId trong giỏ hàng (Mongo) với dataset sản phẩm ở Frontend để lấy tên/ảnh/giá
     const cartProducts = cartData
         .map((item) => {
             const product = dataset.products.find((p) => p.id === item.productId);
@@ -152,8 +153,9 @@ const Cart = () => {
             <span>Total:</span>
             <span>{formatCurrency(total, 'VND')}</span>
           </div>
-
+         <Link to="/checkout">
           <button className="checkout-btn">Procees to checkout</button>
+          </Link>
         </div>
 
       </div>
