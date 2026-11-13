@@ -159,6 +159,29 @@
     object-fit: contain;
 }
 
+/* Khung bọc ảnh để gài vòng tròn số lượng lên góc */
+.checkout-img-wrap {
+    position: relative;
+}
+
+/* Vòng tròn đỏ nhỏ hiện số lượng ở góc trên bên phải ảnh */
+.checkout-qty-badge {
+    position: absolute;
+    top: -8px;
+    right: -8px;
+    min-width: 20px;
+    height: 20px;
+    padding: 0 6px;
+    background-color: #db4444;
+    color: #ffffff;
+    font-size: 12px;
+    font-weight: 600;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
 .checkout-order-price {
     font-size: 16px;
     color: #000000;
