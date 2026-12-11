@@ -2,8 +2,8 @@ import React, { useState } from "react";
 import "./ProductCard.css";
 import dataset from "../data/ecommerce_dataset.json";
 import { formatCurrency } from "../utils/format";
-import axios from 'axios';
 import { HandleAddproduct } from "../services/cart";
+import httpRequest from '../services/httpRequest.js';
 const fallbackProduct = dataset.products[0];
 /**a
  * ProductCard
@@ -37,22 +37,48 @@ export default function ProductCard({
 }) {
   const [wishlisted, setWishlisted] = useState(false);
   const [activeColor, setActiveColor] = useState(0);
+  const [errorMsg, setErrorMgs] = useState('');
 
-  const handleWishlist = () => {
+  const handleWishlist = async () => {
     const next = !wishlisted;
     setWishlisted(next);
     onToggleWishlist?.(next);
+    try {
+      await httpRequest.post('/wishlist', {
+        productId: id,
+      });
+      alert('Đã cập nhật danh sách yêu thích!');
+    }
+    catch (error) {
+      setWishlisted(!next);
+      const errorMsg = error.response?.data?.message || 'Cập nhật thất bại, vui lòng thử lại!';
+      console.error('2. Dùng console.error:', error.response?.data || error);
+      setErrorMgs(errorMsg);
+    }
 
-    axios.post('http://localhost:3000/api/wishlist', {
-      productId: id,
-    })
-    .catch((error) => {
-      console.log("Chi tiết lỗi rác của máy tính:", error.message);
-    });
-  };
 
+  }
   return (
+
     <div className="pc-card">
+      {errorMsg && (
+        <div className="error-popup">
+          <span>⚠️ {errorMsg}</span>
+          <button
+            className="error-popup-close"
+            onClick={(e) => {
+              setErrorMgs('');
+              e.stopPropagation();
+
+            }
+
+            }
+          >
+            ✕
+          </button>
+
+        </div>
+      )}
       <div className="pc-media">
         {badge && (
           <span className={`pc-badge pc-badge--${badge.type}`}>

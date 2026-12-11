@@ -3,7 +3,7 @@ import Topheader from '../components/TopHeader';
 import MainHeader from '../components/MainHeader';
 import Footer from '../components/Footer';
 import { useEffect, useState } from 'react';
-import axios from 'axios';
+import httpRequest from '../services/httpRequest';
 import dataset from '../data/ecommerce_dataset.json';
 import { formatCurrency } from '../utils/format';
 import { Link} from 'react-router-dom';
@@ -13,13 +13,14 @@ const Cart = () => {
     const [cartData, setCartData] = useState([]);
 
     const loadCart = () => {
-        axios.get('http://localhost:3000/api/cart')
+        httpRequest.get('/cart')
             .then((res) => {
                 if (res.data.success) {
                     setCartData(res.data.data);
                 }
             })
             .catch((error) => {
+                alert('Không tải được giỏ hàng, bạn thử lại nhé!');
                 console.log('Không lấy được giỏ hàng:', error.message);
             });
     };
@@ -29,17 +30,26 @@ const Cart = () => {
     }, []);
 
     const handleRemove = (productId) => {
-        axios.delete(`http://localhost:3000/api/cart/${productId}`)
-            .then(() => loadCart())
-            .catch((error) => console.log('Xoá thất bại:', error.message));
+        httpRequest.delete(`/cart/${productId}`)
+            .then(() => {
+                alert('Đã xoá sản phẩm khỏi giỏ hàng');
+                loadCart();
+            })
+            .catch((error) => {
+                alert('Xoá sản phẩm thất bại, bạn thử lại nhé!');
+                console.log('Xoá thất bại:', error.message);
+            });
     };
 
     const handleQuantityChange = (productId, currentQuantity, delta) => {
         const nextQuantity = currentQuantity + delta;
         if (nextQuantity < 1) return handleRemove(productId);
-        axios.patch(`http://localhost:3000/api/cart/${productId}`, { quantity: nextQuantity })
+        httpRequest.patch(`/cart/${productId}`, { quantity: nextQuantity })
             .then(() => loadCart())
-            .catch((error) => console.log('Cập nhật số lượng thất bại:', error.message));
+            .catch((error) => {
+                alert('Cập nhật số lượng thất bại, bạn thử lại nhé!');
+                console.log('Cập nhật số lượng thất bại:', error.message);
+            });
     };
 
     const cartProducts = cartData
