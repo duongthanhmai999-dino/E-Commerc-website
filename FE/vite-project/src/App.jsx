@@ -8,6 +8,7 @@ import About from './pages/About.jsx';
 import Contact from './pages/Contact.jsx';
 import SearchPage from './pages/SearchPage.jsx';
 import CheckOut from './pages/CheckOut.jsx';
+import BankPayment from './pages/BankPayment.jsx';
 function App() {
 
 
@@ -23,6 +24,7 @@ function App() {
         <Route path="/contact" element={<Contact />} />
         <Route path="/search" element={<SearchPage />} />
         <Route path="/checkout" element={<CheckOut />} />
+        <Route path="/bank-payment" element={<BankPayment />} />
       </Routes>
     </>
   )

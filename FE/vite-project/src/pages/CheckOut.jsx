@@ -4,7 +4,8 @@ import TopHeader from '../components/TopHeader';
 import MainHeader from '../components/MainHeader';
 import Footer from '../components/Footer';
 import PaymentIcons from '../components/PaymentIcons';
-import { useLocation } from 'react-router-dom';
+import AddressPopup from '../components/AddressPopup/AddressPopup';
+import { useLocation, useNavigate } from 'react-router-dom';
 import { formatCurrency } from '../utils/format';
 import axios from 'axios';
 
@@ -15,6 +16,9 @@ const CheckOut = () => {
     const location = useLocation();
     const productsSelected = location.state?.myBox || [];
     const [paymentMethod, setPaymentMethod] = useState('cod');
+    const [isAddressOpen, setIsAddressOpen] = useState(false);
+    const navigate = useNavigate();
+
     let Subtotal = 0;
     for(let i =0; i< productsSelected.length; i++){
         Subtotal += productsSelected[i].subtotal;
@@ -32,8 +36,24 @@ const CheckOut = () => {
     const handleChange = (e) => {
         setBillingDetails({...billingDetails, [e.target.name]: e.target.value});
     };
+    const handleSaveAddress = async (e) => {
+        e.preventDefault();
+        try {
+            const res = await axios.post('http://localhost:3000/api/address', billingDetails);
+            if (res.data.success) {
+                setIsAddressOpen(false);
+            }
+        } catch(error) {
+            console.log('Lưu địa chỉ thất bại:', error.response.data);
+        }
+    };
     const handlePlaceOrder = async (e) => {
         e.preventDefault();
+        if (!billingDetails.firstName || !billingDetails.streetAddress || !billingDetails.townCity || !billingDetails.phoneNumber || !billingDetails.email) {
+            setIsAddressOpen(true);
+            return;
+        }
+
         const orderData = {
             ...billingDetails,
             products: productsSelected,
@@ -43,8 +63,13 @@ const CheckOut = () => {
         try {
             const res = await axios.post('http://localhost:3000/api/orders', orderData);
             if (res.data.success) {
-                alert(res.data.message);
+                if (paymentMethod === 'bank') {
+                    navigate('/bank-payment', { state: { order: res.data.data } });
+                } else {
+                    alert(res.data.message);
+                }
             }
+
         } catch(error) {
             console.log('Đặt hàng thất bại:', error.message);
             console.log('Đặt hàng thất bại:', error.response.data);
@@ -54,6 +79,7 @@ const CheckOut = () => {
 
     return (
         <>
+        {isAddressOpen && <AddressPopup onClose={() => setIsAddressOpen(false)} billingDetails={billingDetails} handleChange={handleChange} handleSaveAddress={handleSaveAddress} /> }
             <TopHeader />
             <MainHeader />
 
@@ -71,53 +97,7 @@ const CheckOut = () => {
                 </div>
 
                 <div className="checkout-layout">
-                    {/* KHỐI TRÁI: FORM BILLING DETAILS */}
-                    <div className="checkout-form-box">
-                        <h1 className="checkout-title">Billing Details</h1>
-
-                        <form id="checkout-form" className="checkout-form" onSubmit={handlePlaceOrder}>
-                            <div className="checkout-field">
-                                <label>First Name<span className="required">*</span></label>
-                                <input type="text" name="firstName" value={billingDetails.firstName} onChange={handleChange} />
-                            </div>
-
-                            <div className="checkout-field">
-                                <label>Company Name</label>
-                                <input type="text" name="companyName" value={billingDetails.companyName} onChange={handleChange} />
-                            </div>
-
-                            <div className="checkout-field">
-                                <label>Street Address<span className="required">*</span></label>
-                                <input type="text" name="streetAddress" value={billingDetails.streetAddress} onChange={handleChange} />
-                            </div>
-
-                            <div className="checkout-field">
-                                <label>Apartment, floor, etc. (optional)</label>
-                                <input type="text" name="apartment" value={billingDetails.apartment} onChange={handleChange} />
-                            </div>
-
-                            <div className="checkout-field">
-                                <label>Town/City<span className="required">*</span></label>
-                                <input type="text" name="townCity" value={billingDetails.townCity} onChange={handleChange} />
-                            </div>
-
-                            <div className="checkout-field">
-                                <label>Phone Number<span className="required">*</span></label>
-                                <input type="text" name="phoneNumber" value={billingDetails.phoneNumber} onChange={handleChange} />
-                            </div>
-
-                            <div className="checkout-field">
-                                <label>Email Address<span className="required">*</span></label>
-                                <input type="email" name="email" value={billingDetails.email} onChange={handleChange} />
-                            </div>
-
-                            <label className="checkout-checkbox-row">
-                                <input type="checkbox" defaultChecked />
-                                <span className="checkout-checkbox-fake"></span>
-                                Save this information for faster check-out next time
-                            </label>
-                        </form>
-                    </div>
+                   
 
                     {/* KHỐI PHẢI: TÓM TẮT ĐƠN HÀNG + THANH TOÁN */}
                     <div className="checkout-summary-box">
@@ -177,7 +157,7 @@ const CheckOut = () => {
                             <button type="button" className="checkout-coupon-btn">Apply Coupon</button>
                         </div>
 
-                        <button type="submit" form="checkout-form" className="checkout-place-order-btn">Place Order</button>
+                        <button type="button" className="checkout-place-order-btn" onClick={handlePlaceOrder}>Place Order</button>
                     </div>
                 </div>
             </div>

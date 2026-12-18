@@ -11,3 +11,11 @@ export const Orderscontrollers = async (req, res) => {
         return res.status(500).json({ success: false, error: error.message });
     };
 } 
+export const confirmPaid = async (req, res) => {
+    try {
+        const order = await Order.findByIdAndUpdate(req.params.id, { status: 'paid' }, { new: true });
+        res.status(200).json({ success: true, message: "Đã xác nhận thanh toán!", data: order });
+    } catch(error) {
+        return res.status(500).json({ success: false, error: error.message });
+    };
+}
