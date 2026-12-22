@@ -2,6 +2,7 @@ import {user} from '../models/SignUpLogin.js';
 import bcrypt from 'bcryptjs';
 export const SignUp = async (req, res) => {
     try {
+
         const { name, email, password } = req.body;
         if (!name || !email || !password) {
             return res.status(400).json({

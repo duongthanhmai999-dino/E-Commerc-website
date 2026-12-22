@@ -2,14 +2,49 @@ import './Auth.css';
 import TopHeader from '../components/TopHeader';
 import MainHeader from '../components/MainHeader';
 import imgAuth from '../Public/image/imgAuth.png';
-import {useState} from 'react';
+import { useState } from 'react';
 import Footer from '../components/Footer';
+import axios from 'axios';
+
 
 
 
 
 const Auth = () => {
-    const [isLogin, setIsLogin] = useState(false); 
+    const [isLogin, setIsLogin] = useState(false);
+    const [name,setname] = useState('');
+    const [email, setEmail] = useState('');
+    const [password, setPassword] = useState('');
+    const [notice, setNotice] = useState({text:'', type:''});
+    // const HandleSignUp = async (e) => {
+    //     try {
+    //         e.preventDefault();
+    //         const signUpData = {
+    //             name: e.target.name.value,
+    //             email: e.target.email.value,
+    //             password: e.target.password.value,
+    //         };
+    //         const res = await axios.post('http://localhost:3000/api/router/signup', signUpData);
+    //         alert(res.data.message);
+    //     } catch (error) {
+    //         alert(error.response?.data?.message || 'Có lỗi xảy ra, vui lòng kiểm tra lại!');
+    //           console.log("LỖI THẬT SỰ Ở ĐÂY:", error); 
+
+    //     }
+
+    // };
+    const handlesignup = async () => {
+        try{
+        const res = await axios.post('http://localhost:3000/api/router/signup', {name,
+                email,
+                password,});
+          setNotice({text:res.data.message, type:'sucess'});
+        } catch (error){
+             setNotice({text: error.response?.data?.message || 'Có lỗi xảy ra, vui lòng kiểm tra lại!',
+                type:'error'
+});
+        }
+    }; 
     return (
         <>
             <TopHeader />
@@ -24,18 +59,20 @@ const Auth = () => {
                     <h1>Create an account</h1>
                     <p className="auth-subtitle">Enter your details below</p>
 
-                    <form>
+                    <form >
                         <div className="auth-field">
-                            <input type="text" placeholder="Name" required />
+                            <input type="text" onChange={(e)=> {setname(e.target.value)}} name="name" placeholder="Name" required />
                         </div>
                         <div className="auth-field">
-                            <input type="email" placeholder="Email or Phone Number" required />
+                            <input type="email" name="email" onChange={(e)=>{setEmail(e.target.value)}} placeholder="Email or Phone Number" required />
                         </div>
                         <div className="auth-field">
-                            <input type="password" placeholder="Password" required />
+                            <input type="password"  name="password" onChange={(e)=>{setPassword(e.target.value)}} placeholder="Password" required />
                         </div>
-
-                        <button type="submit" className="auth-submit-btn">Create Account</button>
+                        {notice.type&& ( <div className={`auth-notice ${notice.type}`}>
+                    {notice.text}
+                </div>)}
+                        <button type="button" onClick={handlesignup}  className="auth-submit-btn">Create Account</button>
 
                         <button type="button" className="auth-google-btn">
                             <svg width="20" height="20" viewBox="0 0 48 48">

@@ -8,6 +8,27 @@
     gap: 100px;
     font-family: 'Poppins', Arial, sans-serif;
 }
+.auth-notice {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 10px 12px;
+    margin-bottom: 14px;
+    border-radius: 4px;
+    font-size: 13.5px;
+    line-height: 1.4;
+}
+
+.auth-notice.error {
+    background-color: #fdecea;
+    color: #b71c1c;
+    border-left: 4px solid #db4444;
+}
+
+.auth-notice.success {
+    background-color: #edf7ed;
+    color: #1e4620;
+    border-left: 4px solid #2e7d32;
+}
 
 /* Khối bên trái: ảnh minh hoạ nền xanh nhạt */
 .auth-illustration {
