@@ -5,6 +5,7 @@ import Footer from '../components/Footer';
 import JustForYou from '../components/JustForYou';
 import React, { useEffect, useState } from 'react';
 import axios from 'axios';
+import httpRequest from '../services/httpRequest.js'
 import dataset from '../data/ecommerce_dataset.json';
 import { formatCurrency } from '../utils/format';
 import { HandleAddproduct } from '../services/cart';

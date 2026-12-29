@@ -1,3 +1,4 @@
+import httpRequest from './httpRequest.js'
 
 export const HandleAddproduct = (id) => {
   httpRequest.post('/cart', {
