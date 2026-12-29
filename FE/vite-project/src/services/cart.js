@@ -1,7 +1,6 @@
-import axios from 'axios';
 
 export const HandleAddproduct = (id) => {
-  axios.post('http://localhost:3000/api/cart', {
+  httpRequest.post('/cart', {
     productId: id,
     quantity: 1
   })

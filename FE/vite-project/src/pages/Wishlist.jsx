@@ -29,7 +29,7 @@ const Wishlist = () => {
   );
 
   const handleDelete = (id) => {
-    axios.post('http://localhost:3000/api/wishlist', { productId: id })
+    httpRequest.post('/wishlist', { productId: id })
       .then(() => {
         setWishlistItems(wishlistItems.filter((item) => item.productId !== id));
       })

@@ -136,15 +136,21 @@
     text-align: center;
 }
 
-.auth-switch-note a {
-    color: #000000;
+.auth-switch-note button {
+    background: none;
+    border: none;
     border-bottom: 1px solid #000000;
-    text-decoration: none;
+    border-radius: 0;
+    padding: 0 0 1px 0;
     margin-left: 6px;
-    padding-bottom: 1px;
+    font: inherit;
+    font-weight: 500;
+    color: #000000;
+    cursor: pointer;
+    transition: color 0.2s ease, border-color 0.2s ease;
 }
 
-.auth-switch-note a:hover {
+.auth-switch-note button:hover {
     color: #db4444;
     border-color: #db4444;
 }
@@ -158,3 +164,17 @@
         max-width: 100%;
     }
 }
+.link-btn {
+  background: none;
+  border: none;
+  padding: 0;
+  font: inherit;
+  color: inherit; /* Tự ăn màu chữ của khung cha hoặc bạn điền mã màu riêng vào đây */
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.link-btn:hover {
+  opacity: 0.8;
+}
+

@@ -25,7 +25,7 @@ export const SignUp = async (req, res) => {
                 message: 'Email này đã được đăng ký, vui lòng dùng email khác!',
             });
         }
-        const NewUser = await user.create({ name, email, password });
+        const NewUser = await user.create({ name, email, password: hashedPassword });
         return res.status(201).json({
             success: true,
             message: 'Đăng ký tài khoản thành công!',
@@ -54,31 +54,29 @@ export const Login = async (req, res) => {
                 message: 'Vui lòng nhập email và mật khẩu!',
             });
         };
-        const User = await User.findOne({ email });
+        const User = await user.findOne({ email });
         if (!User) {
             return res.status(400).json({
                 success: false,
                 message: 'Không tìm thấy tài khoản!',
             })
         }
-        const isMatch = await bcrypt.compare(password, User.password);
-        if (!isMatch) {
-            return res.status(400).json({
-                success: false,
-                message: 'Sai mật khẩu!',
-            });
-        }
-        //     if (User.password !== password) {
-        //     return res.status(400).json({
-        //         success: false,
-        //         message: 'Sai mật khẩu!',
-        //     });
-        // }
+        const ismatch = await bcrypt.compare(password, User.password);
+        if(!ismatch) {
+            return res.status(400).json('sai mật khẩu ');
+        };
+         return res.status(200).json({
+            message: 'Đăng nhập thành công!',
+            user: {
+                id: User._id,
+                name: User.name,
+                email: User.email,
+            },
+        });
+       
     } catch(error) {
-        console.log('Lỗi tại authController:', error.message); // In ra khung đen Terminal để bạn nhìn
-    return res.status(500).json({
-        success: false,
-        message: 'Lỗi hệ thống, vui lòng thử lại sau!',
-    });
+        res.status(500).json({ message: 'Lỗi server: ' + error.message });
+    
+
      }
-}
+}; 

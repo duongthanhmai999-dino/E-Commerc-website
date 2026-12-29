@@ -14,7 +14,7 @@ app.use('/api/search', productRouter);
 app.use('/api/wishlist', wishlistRouter);
 app.use('/api/orders', ordersrouter);
 app.use('/api/address', addressRouter);
-app.use('/api/router', router)
+app.use('/api/router', router);
 
 
 
